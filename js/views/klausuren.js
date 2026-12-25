@@ -24,19 +24,18 @@ function zeile(klausur, heute) {
 export function zeichne({ speicher }) {
   const heute = heutigerTag();
   const { kommend, vorbei } = aufteilen(speicher.lesen().klausuren, heute);
-  const teilen = h("a", { class: "knopf leise", href: "#/teilen" }, "Teilen");
   const neu = h("a", { class: "knopf", href: "#/klausuren/neu" }, "Klausur eintragen");
 
   if (kommend.length + vorbei.length === 0) {
     return [leereSeite("Noch keine Klausuren", "Trag Fach, Datum und Themen ein. Das dauert nur eine Minute.",
-      h("div", { class: "knoepfe mitte" }, neu, h("a", { class: "knopf leise", href: "#/teilen" }, "Geteilte Klausur laden")))];
+      neu)];
   }
   return [
     kommend.length > 0
       ? h("ul", { class: "liste" }, kommend.map((klausur) => zeile(klausur, heute)))
       : h("p", { class: "datum" }, "Gerade steht keine Klausur an."),
     h("div", { class: "knoepfe" }, neu,
-      kommend.length > 0 && h("a", { class: "knopf leise", href: "#/plan" }, "Lernplan ansehen"), teilen),
+      kommend.length > 0 && h("a", { class: "knopf leise", href: "#/plan" }, "Lernplan ansehen")),
     vorbei.length > 0 && h("section", { class: "gruppe" },
       h("h2", {}, "Vorbei"),
       h("ul", { class: "liste" }, vorbei.map((klausur) => zeile(klausur, heute)))),

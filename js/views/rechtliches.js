@@ -47,7 +47,7 @@ export const datenschutz = {
       absatz("Die App speichert im Browser, was du einträgst: Klausuren, Themen, Karten, Noten, Lernstand und Einstellungen. Dazu kommen die Dateien der App, damit sie ohne Internet läuft. Ohne diesen Speicher funktioniert die App nicht, darum ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG)."),
       absatz("Wir können diese Daten nicht sehen. Du löschst sie in den Einstellungen mit „Alles löschen“. Speichere vorher eine Sicherung, wenn du sie behalten willst.")),
     teil("Wenn du selbst etwas weitergibst",
-      absatz("Sicherungen und geteilte Klausuren entstehen auf deinem Gerät. Du entscheidest, wem du sie schickst. In einer Sicherung stehen auch dein Lernstand und deine Noten, in einer geteilten Klausur nicht."),
+      absatz("Sicherungen entstehen auf deinem Gerät. Du entscheidest, wem du sie schickst. Darin stehen auch dein Lernstand und deine Noten."),
       absatz("Der Lernhelfer kann einen Text für eine KI zum Kopieren vorbereiten. Die App verschickt ihn nicht. Fügst du ihn bei einem anderen Anbieter ein, gelten dessen Regeln. Schreib dort nichts Privates.")),
     teil("Deine Rechte",
       absatz("Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Du kannst der Verarbeitung aus Gründen deiner besonderen Situation widersprechen. Schreib dafür an die E-Mail-Adresse oben. Wenn du eine E-Mail schickst, nutzen wir deine Angaben nur, um dir zu antworten."),
