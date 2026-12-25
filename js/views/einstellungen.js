@@ -4,7 +4,6 @@ import { h, loeschNachfrage } from "../dom.js";
 import { dateiWahl, gibDatei } from "../files.js";
 import { anleitung, istInstalliert } from "../install.js";
 import { trageNach } from "../progress.js";
-import { kiVorhanden } from "../ki.js";
 import { MINUTEN_AUSWAHL } from "../planner.js";
 
 export const titel = "Einstellungen";
@@ -40,9 +39,8 @@ function sicherung({ speicher, designAnwenden, neuZeichnen }) {
   function uebernimm({ daten, erstellt }) {
     try {
       speicher.aendern((neu) => {
-        const { ki, kiCode } = neu.einstellungen;
         Object.assign(neu, daten);
-        Object.assign(neu.einstellungen, { ki, kiCode, begruesst: true, gesichert: erstellt });
+        Object.assign(neu.einstellungen, { begruesst: true, gesichert: erstellt });
         trageNach(neu, heutigerTag());
       });
     } catch {
@@ -77,7 +75,7 @@ function sicherung({ speicher, designAnwenden, neuZeichnen }) {
 }
 
 export function zeichne({ speicher, designAnwenden, neuZeichnen }) {
-  const { design, minuten, freieTage, ki } = speicher.lesen().einstellungen;
+  const { design, minuten, freieTage } = speicher.lesen().einstellungen;
 
   // Speichert eine Einstellung. Gibt false zurück, wenn es nicht geklappt hat.
   function merke(name, wert, meldung) {
@@ -150,15 +148,7 @@ export function zeichne({ speicher, designAnwenden, neuZeichnen }) {
       meldungDesign),
     h("section", { class: "gruppe" },
       h("h2", {}, "Deine Daten"),
-      h("p", {}, kiVorhanden() && ki
-        ? "Klausuren, Karten und Fortschritt bleiben auf diesem Gerät. Nur was du die KI fragst, wird verschickt."
-        : "Alles bleibt auf diesem Gerät. Es gibt kein Konto und keine Werbung."),
-      kiVorhanden() && ki && h("button", {
-        class: "knopf leise", type: "button",
-        onclick: () => {
-          if (merke("ki", false, meldungDesign)) neuZeichnen();
-        },
-      }, "KI ausschalten"),
+      h("p", {}, "Alles bleibt auf diesem Gerät. Es gibt kein Konto und keine Werbung."),
       h("button", { class: "loeschen", type: "button", onclick: () => allesLoeschen.showModal() }, "Alles löschen"),
       allesLoeschen),
     sicherung({ speicher, designAnwenden, neuZeichnen }),

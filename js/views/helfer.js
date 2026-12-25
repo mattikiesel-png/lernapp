@@ -1,11 +1,10 @@
-// Der Lernhelfer zu einem Thema: geführte Lernzeit, Quiz, KI-Brücke und, falls eingeschaltet, die KI
+// Der Lernhelfer zu einem Thema: geführte Lernzeit, Quiz und fertige Fragen für eine KI
 
 import { h, leereSeite } from "../dom.js";
 import { heutigerTag } from "../datum.js";
 import { aufteilen, gleichesFach } from "../exams.js";
 import { kartenProTag } from "../cards.js";
 import { BRUECKEN, abschnitte, fertigeFrage, uhrzeit } from "../helper.js";
-import { kiVorhanden } from "../ki.js";
 import { hakeAb, plane } from "../planner.js";
 import { merkeLerntag } from "../progress.js";
 
@@ -14,13 +13,13 @@ export const leiste = "heute";
 
 export const KLASSEN = ["5", "6", "7", "8", "9", "10", "11", "12", "13"];
 
-export function findeThema(daten, [klausurId, themaId]) {
+function findeThema(daten, [klausurId, themaId]) {
   const klausur = daten.klausuren.find(({ id }) => id === klausurId);
   const thema = klausur?.themen.find(({ id }) => id === themaId);
   return thema ? { klausur, thema } : null;
 }
 
-export const themaWeg = () => [leereSeite("Thema nicht gefunden", "Vielleicht wurde es gelöscht.",
+const themaWeg = () => [leereSeite("Thema nicht gefunden", "Vielleicht wurde es gelöscht.",
   h("a", { class: "knopf", href: "#/heute" }, "Zu Heute"))];
 
 function lernzeit({ speicher, thema, aufgabe }) {
@@ -203,10 +202,6 @@ export function zeichne({ speicher, pfad }) {
         : `Leg Karteikarten für ${klausur.fach} an, dann mache ich daraus ein Quiz.`),
       hatKarten ? h("a", { class: "knopf", href: `#/quiz/${fach}` }, "Quiz starten")
         : h("a", { class: "knopf", href: `#/karten/neu/${fach}` }, "Karte anlegen")),
-    kiVorhanden() && h("section", { class: "helferteil" },
-      h("h2", {}, "KI fragen"),
-      h("p", {}, "Stell einer echten KI Fragen zu diesem Thema. Dafür brauchst du Internet."),
-      h("a", { class: "knopf", href: `#/ki/${klausur.id}/${thema.id}` }, "KI öffnen")),
     bruecke({ speicher, klausur, thema, klasse: daten.einstellungen.klasse }),
-  ].filter(Boolean);
+  ];
 }
