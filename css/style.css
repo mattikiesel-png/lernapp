@@ -293,8 +293,6 @@ button:disabled:not(.option) { opacity: 0.5; }
 .falsche li { display: grid; overflow-wrap: anywhere; }
 .punkte { margin: 0.75rem 0; padding-left: 1.25rem; }
 .punkte li { margin-bottom: 0.375rem; }
-.haekchen { display: flex; gap: 0.75rem; margin-top: 1rem; }
-.haekchen input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--akzent); }
 .hinweis { margin-top: 0.75rem; padding: 0.625rem 1rem; border-radius: 1rem; background: var(--warnung); font-size: 0.9375rem; }
 .themenwahl { display: grid; align-items: center; font-weight: 600; text-decoration: none; }
 
@@ -307,13 +305,6 @@ button:disabled:not(.option) { opacity: 0.5; }
 .notfallliste strong { min-width: 0; overflow-wrap: anywhere; }
 .notfallliste span { flex: none; color: var(--text-leise); }
 .aufgabe.wahl input:checked ~ .aufgabe-text strong { color: inherit; text-decoration: none; }
-
-/* Teilen */
-.knoepfe.mitte { justify-content: center; }
-.teilwahl { margin: 0.25rem 0 0; padding: 0; list-style: none; }
-.vorschau { margin-top: 1.25rem; padding: 1.25rem; border-radius: 1.25rem; background: var(--grund); }
-.vorschau h3 { margin: 0; font-size: 1.125rem; }
-.vorschau > .knopf { margin-top: 0.75rem; }
 
 /* Impressum und Datenschutz */
 .rechtliches { display: flex; gap: 0.5rem; margin-top: 1rem; }
