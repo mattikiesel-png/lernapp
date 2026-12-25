@@ -2,14 +2,14 @@
 //
 // WICHTIG: Nach jeder Änderung an der App muss VERSION neu sein, sonst sehen Nutzer die alte Fassung.
 // Der Test "Offline: Version passt zu den Dateien" nennt den richtigen Wert.
-const VERSION = "e86f6a5158";
+const VERSION = "fc27514465";
 const DATEIEN = [
   "./", "css/style.css", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   "js/backup.js", "js/cards.js", "js/datum.js", "js/dom.js", "js/exams.js", "js/files.js", "js/helper.js", "js/install.js",
-  "js/ki.js", "js/kontakt.js", "js/main.js", "js/planner.js", "js/progress.js", "js/review.js", "js/share.js", "js/store.js",
+  "js/kontakt.js", "js/main.js", "js/planner.js", "js/progress.js", "js/review.js", "js/share.js", "js/store.js",
   "js/views/einstellungen.js", "js/views/fortschritt.js", "js/views/helfer.js", "js/views/heute.js",
-  "js/views/karten-formular.js", "js/views/karten.js", "js/views/ki.js", "js/views/klausur-formular.js",
+  "js/views/karten-formular.js", "js/views/karten.js", "js/views/klausur-formular.js",
   "js/views/klausuren.js", "js/views/lernen.js", "js/views/notfall.js", "js/views/plan.js", "js/views/quiz.js", "js/views/rechtliches.js", "js/views/rueckblick.js", "js/views/teilen.js",
   "js/views/willkommen.js",
 ];
@@ -39,7 +39,7 @@ self.addEventListener("activate", (ereignis) => {
 
 self.addEventListener("fetch", (ereignis) => {
   const { request } = ereignis;
-  // Nur eigene Dateien. Fragen an die KI gehen hier nie durch den Speicher.
+  // Nur eigene Dateien.
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   ereignis.respondWith((async () => {
     const lager = await caches.open(LAGER);
