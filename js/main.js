@@ -11,7 +11,6 @@ import * as klausurFormular from "./views/klausur-formular.js";
 import * as plan from "./views/plan.js";
 import * as notfall from "./views/notfall.js";
 import * as rueckblick from "./views/rueckblick.js";
-import * as teilen from "./views/teilen.js";
 import * as karten from "./views/karten.js";
 import * as kartenFormular from "./views/karten-formular.js";
 import * as lernen from "./views/lernen.js";
@@ -22,7 +21,7 @@ import { datenschutz, impressum } from "./views/rechtliches.js";
 import * as willkommen from "./views/willkommen.js";
 import * as einstellungen from "./views/einstellungen.js";
 
-const seiten = { heute, plan, notfall, rueckblick, teilen, klausuren, karten, lernen, ueben: lernen, helfer, quiz, fortschritt, willkommen, einstellungen, impressum, datenschutz };
+const seiten = { heute, plan, notfall, rueckblick, klausuren, karten, lernen, ueben: lernen, helfer, quiz, fortschritt, willkommen, einstellungen, impressum, datenschutz };
 
 // Manche Adressen führen zu einem Formular, zum Beispiel "#/klausuren/neu".
 function waehleSeite(name, pfad) {

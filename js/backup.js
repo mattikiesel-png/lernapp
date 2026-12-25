@@ -104,9 +104,6 @@ export function leseSicherung(inhalt) {
   } catch {
     throw new Error("Das ist keine Sicherung der Lernapp. Deine Daten wurden nicht verändert.");
   }
-  if (istObjekt(datei) && datei.app === "lernapp" && datei.art === "klausur") {
-    throw new Error("Das ist eine geteilte Klausur und keine Sicherung. Du kannst sie unter Klausuren, Teilen laden.");
-  }
   if (!istObjekt(datei) || datei.app !== "lernapp" || datei.art !== "sicherung") {
     throw new Error("Das ist keine Sicherung der Lernapp. Deine Daten wurden nicht verändert.");
   }
