@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>Lernapp</title>
+  <meta name="description" content="Zeigt dir jeden Tag, was du für die nächste Klausur lernen sollst.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lernapp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <h1 id="titel" tabindex="-1">Heute</h1>
+    <a class="zahnrad" href="#/einstellungen" data-seite="einstellungen" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M5.2 18.8l2.1-2.1M16.7 7.3l2.1-2.1"/></svg>
+    </a>
+  </header>
+
+  <main id="inhalt"><p class="laedt">Die App wird geladen. Bleibt diese Meldung stehen? Dann aktualisiere dein Handy oder deinen Browser.</p><noscript>Bitte schalte JavaScript ein, damit die App funktioniert.</noscript></main>
+
+  <nav class="leiste" aria-label="Hauptmenü">
+    <a href="#/heute" data-seite="heute">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></svg>Heute</a>
+    <a href="#/klausuren" data-seite="klausuren">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg>Klausuren</a>
+    <a href="#/karten" data-seite="karten">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="15" height="12" rx="2.5"/><path d="M7 4.5h11.5A2.5 2.5 0 0 1 21 7v9"/></svg>Karten</a>
+    <a href="#/fortschritt" data-seite="fortschritt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Fortschritt</a>
+  </nav>
+</body>
+</html>
